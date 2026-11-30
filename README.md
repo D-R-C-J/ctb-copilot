@@ -41,6 +41,36 @@ uv run ctb-copilot ask "Pessoa sem capacete em uma moto passando pela rua."
 ```
 
 The expected response asks whether the person without a helmet was the driver or the passenger.
+
+## Demo
+
+These excerpts are from a development evaluation run. The source locators are shown separately for readability.
+
+### Passenger without a helmet
+
+**Observação**
+
+> A moto seguia pela avenida. Quem pilotava estava de capacete, mas a pessoa na garupa estava com a cabeça descoberta.
+
+**Enquadramento sugerido**
+
+> O condutor pilotava a motocicleta com capacete, mas a pessoa na garupa (passageiro) estava com a cabeça descoberta, o que se enquadra em levar passageiro sem o capacete exigido.
+
+**Fontes citadas**
+
+- CTB, Lei nº 9.503/1997, art. 244, inciso II (`ctb-244-ii`)
+- MBFT, ficha 704-81, Tipificação Resumida e Amparo Legal (`mbft-704-81`)
+
+### Unclear who was without a helmet
+
+**Observação**
+
+> Pessoa sem capacete em uma moto passando pela rua.
+
+**Pergunta do assistente**
+
+> A pessoa sem capacete na moto era o condutor ou o passageiro?
+
 ---
 ## Evaluation
 
