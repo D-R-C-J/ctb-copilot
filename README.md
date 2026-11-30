@@ -1,4 +1,7 @@
 # CTBCopilot — AI Traffic Infraction Assistant
+
+[Leia em português do Brasil](README.pt-BR.md)
+
 `RAG · Embeddings · Vector Search`
 
 ### It's an AI-powered assistant that helps Brazilian traffic agents identify possible traffic infractions based on the Código de Trânsito Brasileiro (CTB) and Manual Brasileiro de Fiscalização de Trânsito (MBFT)

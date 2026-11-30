@@ -1,5 +1,7 @@
 # Personal Development Log
 
+[Leia em português do Brasil](DEVELOPMENT_LOG.pt-BR.md)
+
 ## Intro
 
 The idea to make this project came with the possibility of implementing it in my Memop project. I had to check some documentations and read about RAG and its utilities. Learned the approach of sizing down the corpus with a local model and then sending it to a Gemini model for UX responses.
