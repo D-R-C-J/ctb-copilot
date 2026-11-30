@@ -10,13 +10,43 @@
 - Explain the reasoning and cite the relevant legal sources.
 - Ask clarifying questions when essential information is missing.
 - Indicate uncertainty instead of inventing legal classifications.
-Technical skills: Document processing, embeddings, vector databases, semantic search, hybrid retrieval, LLM prompting, structured outputs, and source attribution.
+
+Technical skills: Document processing, embeddings, in-memory vector search, semantic search, hybrid retrieval, LLM prompting, structured outputs, and source attribution.
+
+## Quickstart
+
+### Search the corpus locally
+
+Install Python 3.12 or newer and `uv`. From the repository root, run the following:
+
+```bash
+uv sync
+uv run ctb-copilot search "passageiro sem capacete" --method lexical
+```
+
+The search prints ranked passages with their IDs and source locators. Once dependencies are installed, lexical search runs offline without a Gemini key or an embedding model.
+
+### Get a cited assessment
+
+Set `GEMINI_API_KEY` and `GEMINI_MODEL_NAME` in your environment or in a local `.env` file in the repository root. Use your Gemini API key and set the model name to `gemini-3.5-flash-lite` to match the project's local setup. The `ask` command calls the Gemini API. Its first semantic search may download the `intfloat/multilingual-e5-small` embedding model.
+
+```bash
+uv run ctb-copilot ask "A moto seguia pela avenida. Quem pilotava estava de capacete, mas a pessoa na garupa estava com a cabeça descoberta."
+```
+
+This development case is expected to return a proposed classification with citations to CTB Art. 244, II and MBFT ficha 704-81. Try the shorter observation to see how the assistant handles a missing fact:
+
+```bash
+uv run ctb-copilot ask "Pessoa sem capacete em uma moto passando pela rua."
+```
+
+The expected response asks whether the person without a helmet was the driver or the passenger.
 ---
 ## Evaluation
 
 The evaluator compares the retrieved evidence and Gemini's assessment with the answer key for fictional traffic scenarios. The `dev` split is for tuning. The `holdout` split is reserved for checking the chosen configuration on separate cases.
 
-From the repository root, set `GEMINI_API_KEY` and `GEMINI_MODEL_NAME` in your environment or in a local `.env`, then run:
+With the Gemini settings from the Quickstart, run the holdout evaluation from the repository root:
 
 ```bash
 uv run python -m ctb_copilot.evaluate --split holdout
@@ -31,7 +61,7 @@ The evaluator uses semantic retrieval with a limit of 5. For a repeat run, the l
 | Correct CTB provision | 3/3 | 2/2 |
 | Correct MBFT ficha | 3/3 | 2/2 |
 
-The last three rows count only cases with an expected classification. In the other two holdout cases, the assistant correctly asked clarification question regarding who was driving and explained that the corpus lacked evidence for the red-light scenario. Reviewing those responses checks whether the question targets the missing fact and whether the explanation identifies the gap in the corpus.
+The last three rows count only cases with an expected classification. In the other two holdout cases, the assistant asked whether the motoneta was being driven or was parked, and explained that the corpus lacked evidence for the red-light scenario. Reviewing those responses checks whether the question targets the missing fact and whether the explanation identifies the gap in the corpus.
 
 ### Worked example
 
@@ -39,8 +69,15 @@ In `case-006`, a motorcycle taxi driver carried a passenger while a closed jacke
 
 The holdout has four cases and covers a small corpus. One case, `case-005`, closely mirrors the helmet-on-the-elbow example in its MBFT passage, which limits what this run tells us about retrieval on unfamiliar phrasing.
 ---
-## MVP:
-- Use a limited collection of verified infractions rather than the entire CTB and MBFT. It should remain a decision-support tool, not an automated enforcement authority.
+## MVP scope
+
+The assistant searches seven curated passages covering helmet use, safety vests in paid transport, and eye protection. Each proposed classification cites one CTB provision and one MBFT ficha. Enforcement decisions remain with the traffic agent.
+
+The [development log](DEVELOPMENT_LOG.md) describes the retrieval experiments, debugging decisions, and lessons from the project.
 ---
 ## Future work:
+- Add persistent vector storage.
 - Identify applicable penalties and administrative measures.
+- Add automatic version check for CTB and MBFT.
+- Support multiple infractions in a single observation (infrações concorrentes e concomitantes).
+- Use the CTB and MBFT to explain when classifications can coexist and when one takes precedence. Start with Art. 244, I and II, including a scenario where both the driver and passenger lack helmets.
