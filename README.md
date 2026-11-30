@@ -20,9 +20,11 @@ Technical skills: Document processing, embeddings, in-memory vector search, sema
 
 ### Search the corpus locally
 
-Install Python 3.12 or newer and `uv`. From the repository root, run the following:
+Install Git, Python 3.12 or newer, and `uv`. Clone the repository and run the search from the new directory.
 
 ```bash
+git clone https://github.com/D-R-C-J/ctb-copilot.git
+cd ctb-copilot
 uv sync
 uv run ctb-copilot search "passageiro sem capacete" --method lexical
 ```

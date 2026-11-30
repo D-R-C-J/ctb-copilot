@@ -23,9 +23,11 @@ O projeto usa processamento de documentos, embeddings, busca vetorial em memóri
 
 ### Buscar no corpus local
 
-Instale o Python 3.12 ou superior e o `uv`. Na raiz do repositório, execute os comandos abaixo.
+Instale o Git, o Python 3.12 ou superior e o `uv`. Clone o repositório e execute a busca a partir da pasta criada.
 
 ```bash
+git clone https://github.com/D-R-C-J/ctb-copilot.git
+cd ctb-copilot
 uv sync
 uv run ctb-copilot search "passageiro sem capacete" --method lexical
 ```
