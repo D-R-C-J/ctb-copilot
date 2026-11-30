@@ -1,5 +1,5 @@
 import pytest
-from ctb_copilot.evaluate import score_assessment, score_retrieval
+from ctb_copilot.evaluate import batch_summary, score_assessment, score_retrieval
 
 CANDIDATE_CASE = {
     "id": "case-002",
@@ -117,3 +117,31 @@ def test_score_assessment(expected_case, actual_assessment, expected_score):
 
 def test_score_retrieval(expected_case, retrieved_ids, expected_score):
     assert score_retrieval(expected_case, retrieved_ids) == expected_score
+
+
+def test_batch_summary_counts_ctb_and_mbft_matches_independently():
+    results = [
+        {
+            "score_assessment": {
+                "outcome_match": True,
+                "ctb_match": True,
+                "mbft_match": False,
+            },
+            "score_retrieval": {"both_retrieved": True},
+        },
+        {
+            "score_assessment": {
+                "outcome_match": True,
+                "ctb_match": None,
+                "mbft_match": None,
+            },
+            "score_retrieval": {"both_retrieved": None},
+        },
+    ]
+
+    assert batch_summary(results) == {
+        "outcome_match": {"correct": 2, "total": 2},
+        "both_retrieved": {"correct": 1, "total": 1},
+        "ctb_match": {"correct": 1, "total": 1},
+        "mbft_match": {"correct": 0, "total": 1},
+    }

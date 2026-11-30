@@ -6,7 +6,7 @@
 ## What it does:
 - Accept a natural-language description of a traffic situation.
 - Search relevant CTB articles and MBFT infraction records using RAG.
-- Identify possible infractions, legal provisions, infraction codes, and applicable penalties or administrative measures.
+- Identify possible infractions, legal provisions, infraction codes.
 - Explain the reasoning and cite the relevant legal sources.
 - Ask clarifying questions when essential information is missing.
 - Indicate uncertainty instead of inventing legal classifications.
@@ -17,3 +17,6 @@ Technical skills: Document processing, embeddings, vector databases, semantic se
 ---
 ## MVP:
 - Use a limited collection of verified infractions rather than the entire CTB and MBFT. It should remain a decision-support tool, not an automated enforcement authority.
+---
+## Future work:
+- Identify applicable penalties and administrative measures.
